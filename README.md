@@ -8,6 +8,7 @@ Second-year CSE student at VIT Vellore. Frontend is where I'm happiest: I'll hap
 - **[Barça Lab](https://github.com/mihirruwala/more-than-a-hack)**: More Than A Hack 2027, team of four. Labels ball possession for every frame of a match from tracking data, with a Kalman filter and a three-state HMM. 0.484 spellF1 on two open Metrica matches vs 0.408 for the baseline. (Yes, that's why the pitch is up there.)
 - **[DeepTrace](https://github.com/mihirruwala/DeepTrace)**: a deepfake and AI-face detector for video and photos, [live on Hugging Face Spaces](https://huggingface.co/spaces/ruwalamihir/deepfake_detector). It shows heatmaps of the evidence and publishes its error rates: on my test set it wrongly flagged 2 of 88 real videos and caught 45 of 75 fakes.
 - **[D-Mesh](https://mihirruwala.cv/work/dmesh/)**: offline SOS messaging over MultipeerConnectivity on iOS. Field-tested on three iPhones across different floors: 337 of 371 messages reached the rescue station, some relayed through a second phone.
+- **[PERSONAX](https://github.com/mihirruwala/personax)**: free personality, reasoning and judgement tests that run entirely in your browser, [live here](https://personaxtest.vercel.app). The first version made up its user numbers and accuracy figures, so I rebuilt it: Big Five scores are now percentiles against 19,605 people who answered the same questions, shown as a likely range instead of one falsely exact number.
 
 ### Research
 
