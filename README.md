@@ -14,6 +14,8 @@ Second-year CSE student at VIT Vellore. Frontend is where I'm happiest: I'll hap
 
 - **[Detection Without Legitimacy](https://ssrn.com/abstract=7707818)** (SSRN, Nov 2026): how India, Singapore and Malaysia are deciding who gets to call AI content fake, from 40+ days of conversations with researchers in Kuala Lumpur and Singapore. [Read the essay](https://mihirruwala.cv/writing/detection-without-legitimacy/).
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/building-dark.svg"><img src="assets/building-light.svg" width="100%" alt="One Useful Thing: which tool I'm building this fortnight and which day of fourteen it is on. Updated daily."></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/pitch-dark.svg"><img src="assets/pitch-light.svg" width="100%" alt="My contribution graph drawn as a football pitch; a player dribbles the ball through every day I committed and scores."></picture>
 
 ---

@@ -106,3 +106,24 @@ if "<!--writing-->" in R:
     a=R.index("<!--writing-->")+len("<!--writing-->"); b2=R.index("<!--/writing-->")
     open("README.md","w").write(R[:a]+"\n"+md+"\n"+R[b2:])
 print(total,[p[2] for p in posts])
+# --- "Building now" card: One Useful Thing's 2027 calendar, published on mihirruwala.cv
+import json
+try: cal=json.loads(get("https://mihirruwala.cv/building.json"))
+except Exception: cal=None
+if cal:
+    u=D.datetime.now(D.timezone.utc).date(); st=D.date.fromisoformat(cal["start"]); n=cal["days"]
+    k=(u-st).days//n; tool=cal["tools"][k] if 0<=k<len(cal["tools"]) else None
+    if u<st: lab,big,sub,step="ONE USEFUL THING","A small tool every day","From 8 Jan 2027: one tool a fortnight, built one step a day.",0
+    elif tool: step=(u-D.date.fromisoformat(tool["start"])).days+1; lab,big,sub=f"BUILDING NOW · ONE USEFUL THING · TOOL {k+1} OF {len(cal['tools'])}",tool["name"],tool["tagline"]+"."
+    else: lab,big,sub,step=f"ONE USEFUL THING · 2027",f"{len(cal['tools'])} tools, built in public","One step a day, all year.",0
+    for th,c in P.items():
+        W,H=840,104
+        b=f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="6" fill="{c["bg"]}" stroke="{c["e"] if th=="light" else "#30363d"}"/>'
+        b+=f'<text x="20" y="30" font-family="{MONO}" font-size="11" letter-spacing="1.4" fill="{c["tx"]}">{html.escape(lab)}</text>'
+        b+=f'<text x="20" y="62" font-family="{SANS}" font-size="22" font-weight="600" fill="{c["fg"]}">{html.escape(big)}</text>'
+        b+=f'<text x="20" y="86" font-family="{SANS}" font-size="13" fill="{c["tx"]}">{html.escape(sub)}</text>'
+        if step:
+            b+=f'<text x="{W-20}" y="30" font-family="{MONO}" font-size="11" letter-spacing="1.4" fill="{c["tx"]}" text-anchor="end">DAY {step} OF {n}</text>'
+            sw,gp=14,4; x0=W-20-(n*sw+(n-1)*gp)
+            b+="".join(f'<rect x="{x0+i*(sw+gp)}" y="54" width="{sw}" height="{sw}" rx="2" fill="{c["lv"][4] if i<step else c["e"]}"/>' for i in range(n))
+        open(f"{o}/building-{th}.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{b}</svg>')
