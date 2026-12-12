@@ -14,6 +14,15 @@ Second-year CSE student at VIT Vellore. Frontend is where I'm happiest: I'll hap
 
 - **[Detection Without Legitimacy](https://ssrn.com/abstract=7707818)** (SSRN, Nov 2026): how India, Singapore and Malaysia are deciding who gets to call AI content fake, from 40+ days of conversations with researchers in Kuala Lumpur and Singapore. [Read the essay](https://mihirruwala.cv/writing/detection-without-legitimacy/).
 
+### Open source
+
+Bugs I found by running Swift's linters and formatters on real packages, then building and testing what came out. All still in review:
+
+- **SwiftFormat** [#2976](https://github.com/nicklockwood/SwiftFormat/pull/2976): `redundantPublic` removed `public` from members of `@usableFromInline` types, which broke the build of Apple's swift-http-types.
+- **swift-format** [#1360](https://github.com/swiftlang/swift-format/pull/1360): removing a `return` left a blank line behind, so formatting the same file twice gave two different results.
+- **SwiftLint** [#7015](https://github.com/realm/SwiftLint/pull/7015): autocorrect deleted `@escaping` when a closure was passed on with `try` or `await`, and the code stopped compiling. SwiftLint's own check found it also clears two false warnings in Nimble.
+- **SwiftLint** [#7014](https://github.com/realm/SwiftLint/pull/7014): an opt-in setting so `explicit_type_interface` also checks `if let` and `guard let` bindings.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/building-dark.svg"><img src="assets/building-light.svg" width="100%" alt="One Useful Thing: which tool I'm building this fortnight and which day of fourteen it is on. Updated daily."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/pitch-dark.svg"><img src="assets/pitch-light.svg" width="100%" alt="My contribution graph drawn as a football pitch; a player dribbles the ball through every day I committed and scores."></picture>
