@@ -19,6 +19,7 @@ Second-year CSE student at VIT Vellore. Frontend is where I'm happiest: I'll hap
 Bugs I found by running Swift's linters and formatters on real packages, then building and testing what came out:
 
 - **SwiftFormat** [#2976](https://github.com/nicklockwood/SwiftFormat/pull/2976) (merged): `redundantPublic` removed `public` from members of `@usableFromInline` types, which broke the build of Apple's swift-http-types.
+- **SwiftFormat** [#2979](https://github.com/nicklockwood/SwiftFormat/pull/2979) (merged): `testSuiteAccessControl` made a shared `XCTestCase` base class's helpers `private` when its subclasses lived in other files. On CollectionConcurrencyKit that ended in 33 build errors.
 - **swift-format** [#1360](https://github.com/swiftlang/swift-format/pull/1360) (in review): removing a `return` left a blank line behind, so formatting the same file twice gave two different results.
 - **SwiftLint** [#7015](https://github.com/realm/SwiftLint/pull/7015) (in review): autocorrect deleted `@escaping` when a closure was passed on with `try` or `await`, and the code stopped compiling. SwiftLint's own check found it also clears two false warnings in Nimble.
 - **SwiftLint** [#7014](https://github.com/realm/SwiftLint/pull/7014) (in review): an opt-in setting so `explicit_type_interface` also checks `if let` and `guard let` bindings.
