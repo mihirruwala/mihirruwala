@@ -16,15 +16,18 @@ Second-year CSE student at VIT Vellore. Frontend is where I'm happiest: I'll hap
 
 ### Open source
 
-Bugs I found by running Swift's linters and formatters on real packages, then building and testing what came out:
+Most of these started the same way: I ran a tool over real code, then built and tested whatever came out.
 
-- **SwiftFormat** [#2976](https://github.com/nicklockwood/SwiftFormat/pull/2976) (merged): `redundantPublic` removed `public` from members of `@usableFromInline` types, which broke the build of Apple's swift-http-types.
-- **SwiftFormat** [#2979](https://github.com/nicklockwood/SwiftFormat/pull/2979) (merged): `testSuiteAccessControl` made a shared `XCTestCase` base class's helpers `private` when its subclasses lived in other files. On CollectionConcurrencyKit that ended in 33 build errors. A follow-up, [#2983](https://github.com/nicklockwood/SwiftFormat/pull/2983) (merged), stopped the same rule from writing `fileprivate(set) private var`, which doesn't compile.
-- **SwiftFormat** [#2986](https://github.com/nicklockwood/SwiftFormat/pull/2986) (merged): `noExplicitOwnership` removed `consuming` from parameters whose noncopyable type sat behind a `typealias` or an `Optional`, which broke swift-collections' `RigidDeque`.
-- **SwiftFormat** [#2984](https://github.com/nicklockwood/SwiftFormat/pull/2984) (merged): `preferLazyMap` made a `map` lazy even when its closure read a variable the consumer changed, so `[1, 2, 3].map { $0 + offset }.reduce(...)` returned 9 instead of 6 after formatting.
+- **JAX** [#43414](https://github.com/jax-ml/jax/pull/43414) (merged): with a symbolic size, `jnp.fft.rfftfreq` always took its odd-length branch during export. For even sizes it dropped the Nyquist bin and stopped matching the shape of `jnp.fft.rfft`.
+- **SwiftFormat**, five fixes, all merged. Three of them stopped real packages from failing to build:
+  - [#2976](https://github.com/nicklockwood/SwiftFormat/pull/2976): `redundantPublic` removed `public` from members of `@usableFromInline` types, which broke Apple's swift-http-types.
+  - [#2979](https://github.com/nicklockwood/SwiftFormat/pull/2979): `testSuiteAccessControl` made a shared `XCTestCase` base class's helpers `private` when its subclasses lived in other files. On CollectionConcurrencyKit that meant 33 build errors.
+  - [#2986](https://github.com/nicklockwood/SwiftFormat/pull/2986): `noExplicitOwnership` removed `consuming` from parameters whose noncopyable type sat behind a `typealias` or an `Optional`, breaking swift-collections' `RigidDeque`.
+
+  The worst one still compiled. Before [#2984](https://github.com/nicklockwood/SwiftFormat/pull/2984), `preferLazyMap` made a `map` lazy even when its closure read a variable the consumer changed, so `[1, 2, 3].map { $0 + offset }.reduce(...)` returned 9 instead of 6 after formatting.
+- **SourceKit-LSP** [#2918](https://github.com/swiftlang/sourcekit-lsp/pull/2918) and [#2919](https://github.com/swiftlang/sourcekit-lsp/pull/2919) (in review): the "Inline variable" refactoring also rewrote members that shared the variable's name, turning `p.offset` into `p.(p.offset + 1)`. It also carried a trailing `// comment` into the call it inlined into, which commented out the closing bracket.
 - **swift-format** [#1360](https://github.com/swiftlang/swift-format/pull/1360) (in review): removing a `return` left a blank line behind, so formatting the same file twice gave two different results.
-- **SwiftLint** [#7015](https://github.com/realm/SwiftLint/pull/7015) (in review): autocorrect deleted `@escaping` when a closure was passed on with `try` or `await`, and the code stopped compiling. SwiftLint's own check found it also clears two false warnings in Nimble.
-- **SwiftLint** [#7014](https://github.com/realm/SwiftLint/pull/7014) (in review): an opt-in setting so `explicit_type_interface` also checks `if let` and `guard let` bindings.
+- **SwiftLint** [#7015](https://github.com/realm/SwiftLint/pull/7015) (in review): autocorrect deleted `@escaping` when a closure was passed on with `try` or `await`, and the code stopped compiling.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/building-dark.svg"><img src="assets/building-light.svg" width="100%" alt="One Useful Thing: which tool I'm building this fortnight and which day of fourteen it is on. Updated daily."></picture>
 
